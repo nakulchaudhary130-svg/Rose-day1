@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose Day Surprise</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: float 3s ease-in-out infinite;
+}
+
+.container img {
+  width: 230px;
+  height: 230px;
+}
+
+h1 {
+  color: #d62828;
+  margin-bottom: 10px;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* Falling rose petals */
+.petal {
+  position: absolute;
+  top: -20px;
+  width: 12px;
+  height: 18px;
+  background: #ff4d6d;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🌹 Happy Rose Day 🌹</h1>
+
+  <!-- NEW QR CODE -->
+  <img src="https://api.qrserver.com/v1/create-qr-code/?size=230x230&data=https://example.com" alt="QR Code">
+
+  <p>Scan for surprise ❤️</p>
+</div>
+
+<!-- petals -->
+<script>
+for (let i = 0; i < 20; i++) {
+  let petal = document.createElement("div");
+  petal.className = "petal";
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.animationDuration = (3 + Math.random() * 5) + "s";
+  document.body.appendChild(petal);
+}
+</script>
+
+</body>
+</html>
